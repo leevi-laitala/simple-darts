@@ -261,6 +261,7 @@ function renderGame() {
   // Playing alone, the last turn stays in the slots until a key is pressed.
   const lastTurnShown = state.turnEnded && !modifier;
 
+  $('#cards').style.setProperty('--players', players.length); // sizes the cards on a tablet
   $('#cards').replaceChildren(...players.map((player, i) => {
     const isTheirTurn = i === state.active && !showResult;
     const darts = state.turnEnded && modifier ? [] : player.darts;

@@ -42,6 +42,8 @@ The keypad has 1–20, 25, 0 (a miss), Double, Triple and Undo.
 
 When somebody wins, the keypad gives way to the winner's name, with Undo and New game. New game goes to the setup screen, where the order for the next game is set.
 
+On a phone held upright the cards are above the keypad, and on its side they are to the left of it. A tablet or a computer does the same, but there the keys keep a normal size and the cards grow to share the rest of the screen, so everyone can read the scores from a distance. The fewer the players, the bigger the scores.
+
 The screen stays on until the game is over. The phone can refuse, for example to save battery. It needs HTTPS.
 
 ## 301 and 501
