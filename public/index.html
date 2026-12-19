@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111111">
+  <title>Simple Darts</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+
+  <main id="setup" class="screen" hidden>
+    <div class="scroll">
+      <div class="options">
+        <fieldset>
+          <legend>Game</legend>
+          <label><input type="radio" name="mode" value="x01">Darts</label>
+          <label><input type="radio" name="mode" value="naula">Naula</label>
+        </fieldset>
+      </div>
+      <div class="options" id="x01-options">
+        <fieldset>
+          <legend>Points</legend>
+          <label><input type="radio" name="start" value="301">301</label>
+          <label><input type="radio" name="start" value="501">501</label>
+        </fieldset>
+        <fieldset>
+          <legend>Out</legend>
+          <label><input type="radio" name="out" value="double">Double</label>
+          <label><input type="radio" name="out" value="single">Single</label>
+        </fieldset>
+      </div>
+
+      <div class="heading">
+        <h1>Players</h1>
+        <button id="random">Random order</button>
+      </div>
+      <form id="add">
+        <input id="name" maxlength="20" placeholder="Name" aria-label="Player name"
+               autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+        <button>Add</button>
+      </form>
+      <ol id="players"></ol>
+    </div>
+    <button id="start" class="primary">Start game</button>
+  </main>
+
+  <main id="game" class="screen" hidden>
+    <header>
+      <h1 id="title"></h1>
+      <button id="end">End game</button>
+    </header>
+
+    <ol id="cards" class="scroll"></ol>
+
+    <div id="keypad">
+      <button data-dart="1">1</button>
+      <button data-dart="2">2</button>
+      <button data-dart="3">3</button>
+      <button data-dart="4">4</button>
+      <button data-dart="5">5</button>
+      <button data-dart="6">6</button>
+      <button data-dart="7">7</button>
+      <button data-dart="8">8</button>
+      <button data-dart="9">9</button>
+      <button data-dart="10">10</button>
+      <button data-dart="11">11</button>
+      <button data-dart="12">12</button>
+      <button data-dart="13">13</button>
+      <button data-dart="14">14</button>
+      <button data-dart="15">15</button>
+      <button data-dart="16">16</button>
+      <button data-dart="17">17</button>
+      <button data-dart="18">18</button>
+      <button data-dart="19">19</button>
+      <button data-dart="20">20</button>
+      <button data-dart="25">25</button>
+      <button data-dart="0">0</button>
+      <button data-modifier="D" aria-pressed="false">Double</button>
+      <button data-modifier="T" aria-pressed="false">Triple</button>
+      <button data-undo>Undo</button>
+    </div>
+
+    <div id="result" hidden>
+      <h2 id="winner"></h2>
+      <button id="continue" class="primary">Continue</button>
+      <div class="row">
+        <button data-undo>Undo</button>
+        <button id="new">New game</button>
+      </div>
+    </div>
+  </main>
+
+  <template id="player-row">
+    <li>
+      <span class="number"></span>
+      <span class="name"></span>
+      <button class="remove">✕</button>
+      <button class="handle">≡</button>
+    </li>
+  </template>
+
+  <template id="card">
+    <li class="card">
+      <div class="who">
+        <div class="score"></div>
+        <div class="name"></div>
+        <div class="lives" role="img"></div>
+      </div>
+      <div class="turn">
+        <div class="slots"><span></span><span></span><span></span></div>
+        <div class="note"></div>
+      </div>
+    </li>
+  </template>
+
+  <!-- A life as on the chalkboard: a circle, with a slash when half used and a
+       cross when lost. style.css shows the lines. -->
+  <template id="life">
+    <svg class="life" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path class="slash" d="M3 21 21 3"/>
+      <path class="backslash" d="M3 3l18 18"/>
+    </svg>
+  </template>
+
+</body>
+</html>

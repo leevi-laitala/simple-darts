@@ -1,0 +1,191 @@
+:root {
+  color-scheme: dark;
+  --background: #111;
+  --card: #1e1e1e;
+  --key: #303030;
+  --key-pressed: #555;
+  --text: #f4f4f4;
+  --muted: #a6a6a6;
+  --accent: #4ade80;
+  --on-accent: #0b2413;
+  --bad: #ff7b72;
+  --gap: 6px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font: 18px/1.25 system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+h1, h2 { font-size: 18px; font-weight: 600; }
+ol { list-style: none; }
+
+button, input {
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: var(--key);
+  font-weight: 600;
+  touch-action: manipulation;            /* no zoom on a quick double tap */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button:active { background: var(--key-pressed); }
+button:disabled { opacity: .35; }
+
+button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+.primary { background: var(--accent); color: var(--on-accent); }
+.primary:active { background: var(--text); }
+
+:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+/* Both screens: content that scrolls, and controls that stay at the bottom. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+           max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+}
+.scroll { flex: 1; min-height: 0; overflow-y: auto; }
+
+/* Setup */
+
+.options { display: flex; gap: 12px; margin-bottom: 14px; }
+fieldset { flex: 1; min-width: 0; display: flex; gap: var(--gap); border: 0; }
+legend { margin-bottom: 6px; color: var(--muted); }
+fieldset label {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  border-radius: 8px;
+  background: var(--key);
+  font-weight: 600;
+}
+fieldset input { position: absolute; opacity: 0; pointer-events: none; }
+fieldset label:has(:checked) { background: var(--accent); color: var(--on-accent); }
+fieldset label:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 2px; }
+
+.heading { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.heading button { min-height: 44px; padding: 0 16px; }
+
+#add { display: flex; gap: var(--gap); margin: 8px 0 12px; }
+#add input { flex: 1; min-width: 0; padding: 0 14px; background: var(--card); }
+#add input:focus-visible { outline-offset: -3px; }  /* the list would clip it */
+#add input::placeholder { color: var(--muted); }
+#add button { padding: 0 24px; }
+
+#players li {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding: 4px 4px 4px 14px;
+  margin-bottom: var(--gap);
+  border-radius: 8px;
+  background: var(--card);
+}
+#players .number { min-width: 1.3em; color: var(--muted); font-variant-numeric: tabular-nums; }
+#players .name { flex: 1; }
+#players button { width: 52px; }
+#players .handle {
+  background: none;
+  color: var(--muted);
+  font-size: 28px;
+  touch-action: none;                    /* a drag here moves the player, not the page */
+  cursor: grab;
+}
+#players .dragged { position: relative; z-index: 1; background: var(--key); }
+@media (prefers-reduced-motion: no-preference) {
+  #players li:not(.dragged) { transition: transform .15s; }
+}
+
+#start, #result button { min-height: 64px; font-size: 20px; }
+
+/* Game */
+
+header { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+header button { padding: 0 16px; min-height: 44px; }
+
+.name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--gap);
+  padding: 5px 10px 5px 12px;
+  border-left: 8px solid var(--card);
+  border-radius: 8px;
+  background: var(--card);
+}
+.card:last-child { margin-bottom: 0; }
+.card.active { border-left-color: var(--accent); }
+
+.who { flex: 1; min-width: 0; }
+.card .name { color: var(--muted); }
+.card.active .name { color: var(--text); font-weight: 600; }
+.score { font-size: 40px; font-weight: 700; line-height: 1.05; }
+
+.lives { display: flex; gap: 4px; margin-top: 5px; }
+.life { flex: 0 1 26px; min-width: 0; aspect-ratio: 1; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+.life path { display: none; }
+.life.half .slash, .life.lost path { display: inline; }
+.life.lost { color: #777; }
+.has-lives .name { font-size: 20px; }
+
+/* No longer playing, while the others still are. */
+.card.done { opacity: .55; }
+
+.slots { display: flex; gap: var(--gap); }
+.slots span {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 38px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--background);
+  font-weight: 600;
+}
+.slots .next { border-color: var(--accent); }
+.note { height: 24px; padding-top: 3px; text-align: center; white-space: nowrap; color: var(--muted); }
+.note.good { color: var(--accent); }
+.note.bad { color: var(--bad); font-weight: 600; }
+
+#keypad { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gap); }
+#keypad button { min-height: clamp(44px, 7dvh, 64px); font-size: 22px; }
+#keypad [data-modifier], #keypad [data-undo] { font-size: 17px; }
+
+#result { display: grid; gap: 10px; }
+#winner { font-size: 28px; text-align: center; padding: 12px 0; overflow-wrap: anywhere; }
+.row { display: flex; gap: 10px; }
+.row button { flex: 1; }
+
+/* A phone on its side: cards on the left, keypad on the right. */
+@media (orientation: landscape) and (max-height: 520px) {
+  #game {
+    display: grid;
+    grid-template: auto 1fr / 1fr 1fr;
+    max-width: none;
+  }
+  #cards { grid-row: 2; }
+  #keypad, #result { grid-area: 1 / 2 / 3 / 3; align-content: center; }
+  #keypad button { min-height: 0; height: calc((100dvh - 44px) / 5); }
+}
