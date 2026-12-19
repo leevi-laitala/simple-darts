@@ -258,9 +258,13 @@ function renderGame() {
   $('#continue').hidden = over;
   $('#new').classList.toggle('primary', over);
 
+  // Playing alone, the last turn stays in the slots until a key is pressed.
+  const lastTurnShown = state.turnEnded && !modifier;
+
   $('#cards').replaceChildren(...players.map((player, i) => {
     const isTheirTurn = i === state.active && !showResult;
-    const thrown = player.darts.length;
+    const darts = state.turnEnded && modifier ? [] : player.darts;
+    const thrown = state.turnEnded ? 0 : darts.length;
     const dartsLeft = isTheirTurn ? DARTS_PER_TURN - thrown : 0;
     const { score, lives, note, tone } = mode.card(player, dartsLeft, state);
 
@@ -276,8 +280,8 @@ function renderGame() {
     card.querySelector('.note').textContent = note;
     if (tone) card.querySelector('.note').classList.add(tone);
     card.querySelectorAll('.slots span').forEach((slot, n) => {
-      slot.textContent = player.darts[n]?.label ?? '';
-      if (dartsLeft && n === thrown) {
+      slot.textContent = darts[n]?.label ?? '';
+      if (dartsLeft && n === thrown && !lastTurnShown) {
         slot.classList.add('next');
         slot.textContent = modifier;
       }

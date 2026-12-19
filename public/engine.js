@@ -31,6 +31,8 @@ export function undo(game) {
 //   active   whose turn it is, as a position in `players`
 //   winner   the player in first place, or null
 //   over     true when nobody has anything left to play for
+//   turnEnded  only when playing alone: the darts on the card are from the turn
+//            that just ended, and the next dart starts a new one
 // A mode can add fields of its own, such as the score to beat.
 export function play(game) {
   const mode = modes[game.mode];
@@ -45,12 +47,14 @@ export function play(game) {
     active: 0,
     winner: null,
     over: false,
+    turnEnded: false,
   };
   const freePlaces = state.players.map((_, i) => i + 1);
   mode.startTurn(state.players[0]);
 
   for (const label of game.darts) {
     if (state.over) break;
+    if (state.turnEnded) startTurn(state, mode);
     const player = state.players[state.active];
     const dart = parseDart(label);
     player.darts.push(dart);
@@ -73,9 +77,17 @@ export function play(game) {
 }
 
 function nextTurn(state, mode) {
+  const previous = state.active;
   do {
     state.active = (state.active + 1) % state.players.length;
   } while (state.players[state.active].place !== null);
+  // Alone, clearing the card now would hide the last dart, or a bust, at once.
+  if (state.active === previous) state.turnEnded = true;
+  else startTurn(state, mode);
+}
+
+function startTurn(state, mode) {
+  state.turnEnded = false;
   const player = state.players[state.active];
   player.darts = [];
   mode.startTurn(player);

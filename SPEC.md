@@ -25,7 +25,7 @@ One card per player, in throwing order. A card shows:
 - the name
 - 301/501: the remaining score, counting down dart by dart
 - naula: five lives as circles, marked off from left to right, with a slash when half used and a cross when lost
-- three slots with the current or last turn, such as `0`, `T2`, `15`. They clear when that player is up again
+- three slots with the current or last turn, such as `0`, `T2`, `15`. They clear when that player is up again, or with the next key when playing alone
 - one line under the slots: the turn's total, and what matters right now, such as "Finish 11 D20", "Bust", "Beat 57" or "20, needs 38 more"
 
 The player whose turn it is has a green bar on the left, and the slot for the next dart is outlined. The list scrolls to that player by itself.

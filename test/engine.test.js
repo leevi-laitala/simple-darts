@@ -137,3 +137,19 @@ test('undoing the win asks again next time, undoing later darts does not', () =>
   assert.equal(undo(addDart(won, '5')).continued, true);
   assert.equal(undo(won).continued, false);
 });
+
+test('playing alone, the last turn stays on the card until the next dart', () => {
+  const solo = (darts) => play(x01(301, true, ['Ann'], darts));
+  assert.equal(labels(solo('1 2 3').players[0]), '1 2 3');
+  assert.equal(solo('1 2 3').turnEnded, true);
+  assert.equal(labels(solo('1 2 3 4').players[0]), '4');
+  assert.equal(solo('1 2 3 4').turnEnded, false);
+
+  const bust = solo(`${TO_40} 20 T20`);
+  assert.equal(bust.players[0].bust, true);
+  assert.equal(bust.players[0].score, 40);
+  assert.equal(labels(bust.players[0]), '20 T20');
+  const next = solo(`${TO_40} 20 T20 5`);
+  assert.equal(next.players[0].bust, false);
+  assert.equal(next.players[0].score, 35);
+});
