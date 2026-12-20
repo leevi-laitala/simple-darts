@@ -26,7 +26,7 @@ One card per player, in throwing order. A card shows:
 - 301/501: the remaining score, counting down dart by dart
 - naula: five lives as circles, marked off from left to right, with a slash when half used and a cross when lost
 - three slots with the current or last turn, such as `0`, `T2`, `15`. They clear when that player is up again, or with the next key when playing alone
-- one line under the slots: the turn's total, and what matters right now, such as "Finish 11 D20", "Bust", "Beat 57" or "20, needs 38 more"
+- one line under the slots: the turn's total, and what matters right now, such as "Finish 19 D16", "Bust", "Beat 57" or "20, needs 38 more"
 
 The player whose turn it is has a green bar on the left, and the slot for the next dart is outlined. The list scrolls to that player by itself.
 
@@ -53,7 +53,7 @@ The screen stays on until the game is over. The phone can refuse, for example to
 - Bust: going below 0, and with double out also reaching 1, or 0 without a double. The score returns to what it was before the turn.
 - After the win, Continue lets the others play on for second place and so on, until one player is left. With two players there is nothing left to play for, so it isn't offered.
 
-**Suggested finish.** Shown for the player throwing, when the score can be finished with the darts left in the turn. It is the easiest finish rather than the greediest: singles are easier than doubles and triples, and the bullseye is hardest. 51 gives `11 D20`, not `T16 1 D1`.
+**Suggested finish.** Shown for the player throwing, when the score can be finished with the darts left in the turn. It is the easiest finish rather than the greediest: singles are easier than doubles and triples, and the bullseye is hardest. Between equally easy ones it prefers D16, because hitting the single instead still leaves a double (32, 16, 8, 4, 2). 51 gives `19 D16`, not `T16 1 D1`.
 
 ## Naula
 

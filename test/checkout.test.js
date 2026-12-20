@@ -36,14 +36,14 @@ for (const doubleOut of [true, false]) {
 
 test('suggests finishes a casual player would pick', () => {
   const out = (score, darts = 3, doubleOut = true) => checkout(score, darts, doubleOut)?.join(' ');
-  assert.equal(out(51), '11 D20');
+  assert.equal(out(51), '19 D16');
   assert.equal(out(60), '20 D20');
   assert.equal(out(40), 'D20');
   assert.equal(out(32), 'D16');
   assert.equal(out(3), '1 D1');
   assert.equal(out(100), 'T20 D20');
   assert.equal(out(170), 'T20 T20 D25');
-  assert.equal(out(50), '10 D20');
+  assert.equal(out(50), '18 D16');
   assert.equal(out(50, 1), 'D25');
   assert.equal(out(51, 3, false), 'T17');
   assert.equal(out(169), undefined);

@@ -3,15 +3,16 @@
 import { parseDart } from './dart.js';
 
 // How hard each dart is to hit, for a casual player. The suggestion is the
-// finish with the lowest sum, so 50 is "10 D20" rather than a bullseye, but
+// finish with the lowest sum, so 50 is "18 D16" rather than a bullseye, but
 // still "D25" when only one dart is left.
 function difficulty({ number, multiplier }) {
   if (number === 25) return multiplier === 2 ? 7 : 4;
   return multiplier === 1 ? 2 : 4;
 }
 
-// Doubles people like to finish on, best first.
-const FAVOURITE_DOUBLES = [20, 16, 18, 12, 10, 8, 14, 6, 4, 2];
+// Doubles people like to finish on, best first. D16 leads because hitting the
+// single instead still leaves a double: 32, 16, 8, 4, 2.
+const FAVOURITE_DOUBLES = [16, 20, 8, 18, 12, 10, 4, 14, 6, 2];
 
 // Every dart that scores, highest first.
 const DARTS = [];
@@ -20,7 +21,7 @@ DARTS.push('25', 'D25');
 DARTS.forEach((label, i) => (DARTS[i] = parseDart(label)));
 DARTS.sort((a, b) => b.points - a.points);
 
-// Returns labels such as ["11", "D20"], or null if there is no way to finish.
+// Returns labels such as ["19", "D16"], or null if there is no way to finish.
 export function checkout(score, dartsLeft, doubleOut) {
   let best = null;
 

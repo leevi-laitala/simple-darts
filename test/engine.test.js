@@ -101,7 +101,7 @@ test('the card shows the turn total, a finish, or a bust', () => {
   };
   assert.deepEqual(card('20 5', 1), { score: 276, note: '25' });
   assert.deepEqual(card('', 3), { score: 301, note: '' });
-  assert.deepEqual(card('T20 T20 T20 0 0 0 T20 10 0 0 0 0', 3), { score: 51, note: 'Finish 11 D20', tone: 'good' });
+  assert.deepEqual(card('T20 T20 T20 0 0 0 T20 10 0 0 0 0', 3), { score: 51, note: 'Finish 19 D16', tone: 'good' });
   assert.deepEqual(card('T20 T20 T20 0 0 0 T20 20 1 0 0 0 T20', 0), { score: 40, note: 'Bust', tone: 'bad' });
 });
 
