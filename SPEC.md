@@ -13,7 +13,7 @@ Statistics, game history, accounts, ads, reading the board from a photo, sets an
 - Game: Darts or Naula. Everything else that can be set belongs to Darts only:
   - Points: 301 or 501.
   - Out: double or single.
-  - Random order: draws a new throwing order each time a game starts.
+  - Random order: draws a throwing order and shows it in the list. The order stays for the next games too. Turning it off brings back the order the players were put in, and turning it on again draws a new one. A player added while it is on gets a random place.
 - Players: any number, at least two for naula. Add by name, remove, and drag by the handle to change the order. They throw in list order unless the order is random.
 - A name that is typed but not added still joins when the game starts.
 - The last choices and players are filled in next time.

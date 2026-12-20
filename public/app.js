@@ -23,7 +23,7 @@ let controlsChangedAt = -Infinity;
 
 function load() {
   const fresh = {
-    setup: { mode: 'x01', players: [], start: 501, doubleOut: true, random: false },
+    setup: { mode: 'x01', players: [], start: 501, doubleOut: true, draws: null },
     game: null,
   };
   try {
@@ -97,6 +97,24 @@ document.addEventListener('visibilitychange', () => keepScreenOn());
 
 const updateSetup = (changes) => update({ setup: { ...saved.setup, ...changes } });
 
+// With random order on, `draws` has a random number for each player, and the
+// lowest throws first. The players stay in the order they were put in, for when
+// it is turned off. Naula's order comes from a throw at the board, so it is
+// never random.
+const isRandom = ({ mode, draws }) => mode === 'x01' && draws !== null;
+
+// The throwing order, as positions in the list of players.
+function throwingOrder(setup) {
+  const order = [...setup.players.keys()];
+  return isRandom(setup) ? order.sort((a, b) => setup.draws[a] - setup.draws[b]) : order;
+}
+
+// Moves or removes players, and their draws with them.
+function editPlayers(edit) {
+  const { players, draws } = saved.setup;
+  updateSetup({ players: edit(players), draws: draws && edit(draws) });
+}
+
 function renderSetup() {
   showControls('setup');
   keepScreenOn(false);
@@ -109,11 +127,11 @@ function renderSetup() {
   $('#random').hidden = mode !== 'x01';
   $('#random').setAttribute('aria-pressed', random);
 
-  $('#players').replaceChildren(...players.map((name, i) => {
+  $('#players').replaceChildren(...throwingOrder(saved.setup).map((i, position) => {
+    const name = players[i];
     const row = $('#player-row').content.cloneNode(true);
     row.querySelector('.name').textContent = name;
-    row.querySelector('.number').textContent = `${i + 1}.`;
-    row.querySelector('.number').hidden = random;
+    row.querySelector('.number').textContent = `${position + 1}.`;
 
     const handle = row.querySelector('.handle');
     handle.setAttribute('aria-label', `Move ${name}. Drag, or use the up and down arrow keys`);
@@ -123,13 +141,13 @@ function renderSetup() {
       const to = i + ({ ArrowUp: -1, ArrowDown: 1 }[event.key] ?? 0);
       if (to === i || !players[to]) return;
       event.preventDefault();
-      updateSetup({ players: moved(players, i, to) });
+      editPlayers((list) => moved(list, i, to));
       $('#players').children[to].querySelector('.handle').focus();
     };
 
     const remove = row.querySelector('.remove');
     remove.setAttribute('aria-label', `Remove ${name}`);
-    remove.onclick = () => updateSetup({ players: players.toSpliced(i, 1) });
+    remove.onclick = () => editPlayers((list) => list.toSpliced(i, 1));
     return row;
   }));
   renderStart();
@@ -176,7 +194,7 @@ function dragPlayer(event, from) {
 
   function drop(position) {
     cancelAnimationFrame(frame);
-    updateSetup({ players: moved(saved.setup.players, from, position) });
+    editPlayers((list) => moved(list, from, position));
   }
 
   handle.setPointerCapture(event.pointerId);
@@ -197,28 +215,18 @@ function renderStart() {
   $('#start').disabled = count < modes[mode].minPlayers;
 }
 
-// The order in naula comes from a throw at the board, so it is never random.
-const isRandom = ({ mode, random }) => mode === 'x01' && random;
-
-function shuffled(list) {
-  const result = [...list];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
-
 function addTypedPlayer() {
   const name = $('#name').value.trim();
   $('#name').value = '';
-  if (name) updateSetup({ players: [...saved.setup.players, name] });
+  if (!name) return;
+  const { players, draws } = saved.setup;
+  updateSetup({ players: [...players, name], draws: draws && [...draws, Math.random()] });
 }
 
 function startGame() {
   const { mode, players, start, doubleOut } = saved.setup;
   const options = mode === 'x01' ? { start, doubleOut } : {};
-  update({ game: newGame(mode, options, isRandom(saved.setup) ? shuffled(players) : players) });
+  update({ game: newGame(mode, options, throwingOrder(saved.setup).map((i) => players[i])) });
 }
 
 $('#add').onsubmit = (event) => {
@@ -232,7 +240,10 @@ $('#setup').onchange = ({ target }) => {
   if (target.name === 'start') updateSetup({ start: Number(target.value) });
   if (target.name === 'out') updateSetup({ doubleOut: target.value === 'double' });
 };
-$('#random').onclick = () => updateSetup({ random: !saved.setup.random });
+$('#random').onclick = () => {
+  const { players, draws } = saved.setup;
+  updateSetup({ draws: draws ? null : players.map(() => Math.random()) });
+};
 $('#start').onclick = () => {
   addTypedPlayer(); // a name that was typed but not added yet still counts
   startGame();
